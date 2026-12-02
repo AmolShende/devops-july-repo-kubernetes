@@ -1,0 +1,22 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: mydep
+  name: mydep
+spec:
+  replicas: 3
+  selector:                 # Deployment select POD with given label
+    matchLabels:
+      app: mydep
+  template:
+    metadata:
+      labels:
+        app: mydep         # Label on created POD
+    spec:
+      containers:
+      - image: nginx
+        name: con1
+        ports:
+        - containerPort: 80

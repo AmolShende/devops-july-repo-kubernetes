@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ReplicationController          #Kind is RC
+metadata:
+  name: myrc                         # Name of RC
+spec:
+  replicas: 3                        # It will 3 identical pod
+  selector:                          # This RC selet/manage POD with label :-  app: myapp
+    app: myapp
+  template:                         # It define label will apply on POD
+    metadata:
+      labels:
+        app: myapp
+    spec:                           # Container specification
+      containers:
+      - name: con1
+        image: nginx
+        ports:
+        - containerPort: 80
