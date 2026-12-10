@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myinit
+  labels:          #Label is Optional ( Used used to filter object or organizing resources)
+    app: myinitcont
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: myinitcont    #Label is required . For Deployment to select/manage POD
+  template:
+    metadata:
+      labels:
+        app: myinitcont     #Label is required. Pod will use lable. Label on POD
+    spec:
+      containers:
+      - name: con1         #Main application container
+        image: nginx:latest
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: myvol
+          mountPath: /usr/share/nginx/html
+      volumes:
+      - name: myvol
+        emptyDir: { }
+      initContainers:      #init container creating index.html for nginx
+      - name: incon
+        image: busybox:latest
+        volumeMounts:
+        - name: myvol
+          mountPath: /data
+        command: ["/bin/sh","-c","echo '<h1> Hello from init container!!! <h1>' > /data/index.html"]
